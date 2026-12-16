@@ -38,7 +38,7 @@ const AddMemberDialog = () => {
     if (link?.id) {
       try {
         await navigator.clipboard.writeText(
-          `localhost:3000/join/${link.id}`
+          `https://viera-55kx.vercel.app/join/${link.id}`
         );
         toast.success("Invite link copied to clipboard.");
       } catch {

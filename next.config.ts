@@ -6,6 +6,7 @@ const nextConfig: NextConfig = {
   },
    allowedDevOrigins: [
     "http://localhost:3000",
+    "https://viera-55kx.vercel.app"
    ]
   
 };

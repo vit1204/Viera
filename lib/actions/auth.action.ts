@@ -28,6 +28,15 @@ export async function login(formData: FormData) {
 export async function signup(formData: FormData) {
  const supabase = await createClient();
 
+  const siteUrl =
+    process.env.NEXT_PUBLIC_SITE_URL ||
+    (process.env.VERCEL_ENV === "production" ||
+    (!process.env.VERCEL_ENV && process.env.NODE_ENV === "production")
+      ? "https://viera-55kx.vercel.app"
+      : process.env.VERCEL_URL
+        ? `https://${process.env.VERCEL_URL}`
+        : "http://localhost:3000");
+
   const data = {
     email: formData.get("email") as string,
     password: formData.get("password") as string,
@@ -35,7 +44,7 @@ export async function signup(formData: FormData) {
   
 
 
-  const { data: res, error } = await supabase.auth.signUp(data); 
+  const { data: res, error } = await supabase.auth.signUp(data);
   if (res?.user && res.user.identities && res.user.identities.length === 0) {
      return toast.error("This email is already registered with another provider. Please use a different email or sign in with the associated provider.");
   }
