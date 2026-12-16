@@ -33,8 +33,8 @@ export async function signup(formData: FormData) {
     (process.env.VERCEL_ENV === "production" ||
     (!process.env.VERCEL_ENV && process.env.NODE_ENV === "production")
       ? "https://viera-55kx.vercel.app"
-      : process.env.VERCEL_URL
-        ? `https://${process.env.VERCEL_URL}`
+      : process.env.NEXT_VERCEL_URL
+        ? `https://${process.env.NEXT_VERCEL_URL}`
         : "http://localhost:3000");
 
   const data = {
